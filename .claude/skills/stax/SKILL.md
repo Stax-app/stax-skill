@@ -21,8 +21,10 @@ Build, backtest, deploy, and manage investment strategies — via CLI or API.
 ## Install
 
 ```bash
-git clone https://github.com/Stax-app/stax-skill.git ~/.claude/skills/stax
-cd ~/.claude/skills/stax/cli && ./setup.sh
+git clone https://github.com/Stax-app/stax-skill.git
+mkdir -p ~/.claude/skills/stax
+cp -i stax-skill/.claude/skills/stax/SKILL.md ~/.claude/skills/stax/
+cd stax-skill/cli && ./setup.sh
 stax login
 ```
 
@@ -32,7 +34,6 @@ One clone, one setup, one login. Key saves to `~/.stax/config.json` — never pa
 
 ```bash
 stax login              # guided: open browser or paste key (saves permanently)
-stax login --key sk_... # one-liner for agents/CI (no prompts)
 stax whoami             # check auth status
 stax logout             # remove saved key
 ```
@@ -705,15 +706,3 @@ curl -s -X PUT $API/strategies/ID -H "$AUTH" -H "Content-Type: application/json"
 - Equity curve capped at 500 points
 - Trades capped at 10,000 in response
 - Rate limits: Pro=10/day, Elite=50/day, Unlimited=500/day
-
----
-
-## Installation
-
-To install this skill in Claude Code:
-
-```bash
-git clone https://github.com/Stax-app/stax-skill.git ~/.claude/skills/stax
-```
-
-Then use `/stax` in any Claude Code session.

@@ -1,0 +1,12 @@
+{
+  "name": "stax-labs-mcp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Stax Labs MCP server for dated stock screens and historical strategy tests",
+  "license": "MIT",
+  "type": "module",
+  "engines": {"node": ">=20.3"},
+  "bin": {"stax-mcp": "server.js"},
+  "scripts": {"start": "node server.js", "test": "node --test test/*.test.js", "check:live": "node test/live.js"},
+  "dependencies": {"@modelcontextprotocol/sdk": "1.32.2", "ajv": "^8.17.1"}
+}

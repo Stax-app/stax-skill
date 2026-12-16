@@ -1,0 +1,112 @@
+[
+  {
+    "name": "screen_stocks",
+    "title": "Screen Stocks",
+    "annotations": {
+      "title": "Screen Stocks",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Filter stocks by explicit financial criteria. Ask about missing definitions first. No account changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "gt",
+                  "gte",
+                  "lt",
+                  "lte",
+                  "eq",
+                  "between",
+                  "percentile_gte",
+                  "percentile_lte"
+                ]
+              },
+              "value": {
+                "type": "number"
+              },
+              "value2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "metric",
+              "operator",
+              "value"
+            ]
+          },
+          "description": "Fundamental filters (e.g. return_on_equity gt 15)"
+        },
+        "asOfDate": {
+          "type": "string",
+          "description": "Screen as of date (YYYY-MM-DD)"
+        }
+      },
+      "required": [
+        "filters"
+      ]
+    }
+  },
+  {
+    "name": "backtest",
+    "title": "Backtest a Strategy",
+    "annotations": {
+      "title": "Backtest a Strategy",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "description": "Simulate supplied stock rules over historical dates. Clarify missing rules or dates first. Does not save a plan or start paper trading.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "object",
+          "description": "Strategy with fundamentalFilters, ranking, riskManagement, positionSizing, rebalancing, tradingCosts"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "initialCapital": {
+          "type": "number",
+          "default": 10000
+        },
+        "fields": {
+          "type": "string",
+          "enum": [
+            "full",
+            "metrics"
+          ],
+          "default": "full",
+          "description": "\"metrics\" = 400 bytes, \"full\" = trades + equity curve"
+        },
+        "includeVideoEvidence": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add benchmark curve values and engine/config provenance for video capture."
+        }
+      },
+      "required": [
+        "strategy",
+        "startDate",
+        "endDate"
+      ]
+    }
+  }
+]
