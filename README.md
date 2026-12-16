@@ -1,5 +1,7 @@
 # Stax Labs
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stax-app-stax-skill-427220b4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stax-app-stax-skill-427220b4)
+
 **Which stocks matched my rule on a given day? What would have happened if I had followed that rule every month?**
 
 Ask both questions in your AI assistant. The Stax Labs MCP server screens stocks by financial criteria and tests portfolio rules against historical data. Review the assumptions, simulated trades and drawdown before drawing conclusions.
