@@ -8,7 +8,7 @@ Ask both questions in your AI assistant. The Stax Labs MCP server screens stocks
 
 ![Eleven-second animated tour of the stock screen, historical test setup and live tool catalog](https://raw.githubusercontent.com/Stax-app/stax-skill/main/docs/media/stax-mcp-walkthrough.gif)
 
-[Watch with playback controls](https://stax-mcp.staxvest.workers.dev/guide/#walkthrough) · [Inspect the two tools on Glama](https://glama.ai/mcp/connectors/org.staxlabs/stax-research)
+[Watch with playback controls](https://stax-mcp.staxvest.workers.dev/guide/#walkthrough) · [Local MCP server on Glama](https://glama.ai/mcp/servers/Stax-app/stax-skill) · [Hosted connector on Glama](https://glama.ai/mcp/connectors/org.staxlabs/stax-research)
 
 ## Try it without an API key
 
@@ -106,7 +106,7 @@ For a follow-up, ask which companies drop out when the threshold rises to $20 bi
 
 ![Backtest setup showing dates and the assumptions to confirm](https://raw.githubusercontent.com/Stax-app/stax-skill/main/docs/media/historical-test.jpg)
 
-A list from June 2025 would introduce hindsight into a 2024 test. Ask how the eligible universe was reconstructed on each decision date and what data was available then. If that cannot be established, flag the limitation.
+A list from June 2025 would introduce hindsight into a 2024 test. Ask how the eligible universe was reconstructed on each decision date and what data was available then. Check whether the universe includes delisted companies to assess survivorship bias. Ask how splits and dividends affect historical prices. Flag any assumption the data cannot confirm.
 
 `backtest` takes `strategy`, `startDate` and `endDate`. Set `initialCapital` explicitly for comparisons. Use `fields` set to `metrics` for a compact summary or `full` to inspect simulated trades and the equity curve. See the [strategy examples](https://github.com/Stax-app/stax-skill/blob/main/.claude/skills/stax/SKILL.md) for rule structures.
 
