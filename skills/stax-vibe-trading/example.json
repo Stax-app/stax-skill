@@ -1,0 +1,142 @@
+{
+  "notice": "SYNTHETIC. The company, symbols and every result are invented. Response fields are illustrative, not a documented Stax format.",
+  "observedOn": "2026-12-14",
+  "steps": [
+    {
+      "id": "screen",
+      "call": {
+        "name": "screen_stocks",
+        "arguments": {
+          "filters": [
+            {"metric": "market_cap", "operator": "gte", "value": 2000000000},
+            {"metric": "inventory_turnover", "operator": "gte", "value": 6},
+            {"metric": "gross_profit_margin", "operator": "gte", "value": 40}
+          ],
+          "asOfDate": "2022-01-03"
+        }
+      },
+      "syntheticResponse": {
+        "synthetic": true,
+        "passedSymbols": ["SYN01", "SYN02", "SYN03", "SYN04", "SYN05", "SYN06", "SYN07", "SYN08", "SYN09", "SYN10", "SYN11", "SYN12"]
+      }
+    },
+    {
+      "id": "candidate",
+      "call": {
+        "name": "backtest",
+        "arguments": {
+          "strategy": {
+            "schemaVersion": 4,
+            "fundamentalFilters": [
+              {"metric": "market_cap", "operator": "gte", "value": 2000000000},
+              {"metric": "inventory_turnover", "operator": "gte", "value": 6},
+              {"metric": "gross_profit_margin", "operator": "gte", "value": 40}
+            ],
+            "ranking": {"momentumWeight": 100, "fundamentalWeight": 0, "momentumLookback": 6, "topN": 10},
+            "positionSizing": {"entrySize": 10, "maxSize": 20, "minSize": 2, "maxPositions": 10, "fullyInvested": true},
+            "riskManagement": {
+              "stopLoss": {
+                "hardStop": {"enabled": false, "mode": "fixed", "fixedPercent": 0, "atrPeriod": 14, "atrMultiplier": 2.5},
+                "trailing": {"enabled": false, "trailPercent": 0, "activationMode": "profit", "activationPercent": 10, "activationDays": 30},
+                "takeProfitWithTrailing": "enabled"
+              },
+              "takeProfit": {"type": "percent", "value": 0, "enabled": false},
+              "maxDrawdown": 35,
+              "exitFailedImmediately": true
+            },
+            "rebalancing": {"weighting": "equal", "reconstitutionFrequency": "quarterly", "rebalanceFrequency": "quarterly", "driftThreshold": 5, "filterEvaluationMode": "continuous", "exitFailedImmediately": true},
+            "tradingCosts": {"commission": 0.001, "slippage": 0.0005}
+          },
+          "startDate": "2022-01-03",
+          "endDate": "2025-12-31",
+          "initialCapital": 10000,
+          "fields": "full",
+          "includeVideoEvidence": true
+        }
+      },
+      "syntheticResponse": {
+        "synthetic": true,
+        "metrics": {"totalReturn": 24.0, "maxDrawdown": 22.4, "trades": 96},
+        "benchmark": {"name": "S&P 500 (synthetic values)", "totalReturn": 30.1, "maxDrawdown": 24.6}
+      }
+    },
+    {
+      "id": "baseline",
+      "call": {
+        "name": "backtest",
+        "arguments": {
+          "strategy": {
+            "schemaVersion": 4,
+            "fundamentalFilters": [
+              {"metric": "market_cap", "operator": "gte", "value": 2000000000}
+            ],
+            "ranking": {"momentumWeight": 100, "fundamentalWeight": 0, "momentumLookback": 6, "topN": 10},
+            "positionSizing": {"entrySize": 10, "maxSize": 20, "minSize": 2, "maxPositions": 10, "fullyInvested": true},
+            "riskManagement": {
+              "stopLoss": {
+                "hardStop": {"enabled": false, "mode": "fixed", "fixedPercent": 0, "atrPeriod": 14, "atrMultiplier": 2.5},
+                "trailing": {"enabled": false, "trailPercent": 0, "activationMode": "profit", "activationPercent": 10, "activationDays": 30},
+                "takeProfitWithTrailing": "enabled"
+              },
+              "takeProfit": {"type": "percent", "value": 0, "enabled": false},
+              "maxDrawdown": 35,
+              "exitFailedImmediately": true
+            },
+            "rebalancing": {"weighting": "equal", "reconstitutionFrequency": "quarterly", "rebalanceFrequency": "quarterly", "driftThreshold": 5, "filterEvaluationMode": "continuous", "exitFailedImmediately": true},
+            "tradingCosts": {"commission": 0.001, "slippage": 0.0005}
+          },
+          "startDate": "2022-01-03",
+          "endDate": "2025-12-31",
+          "initialCapital": 10000,
+          "fields": "full",
+          "includeVideoEvidence": true
+        }
+      },
+      "syntheticResponse": {
+        "synthetic": true,
+        "metrics": {"totalReturn": 27.5, "maxDrawdown": 20.9, "trades": 88},
+        "benchmark": {"name": "S&P 500 (synthetic values)", "totalReturn": 30.1, "maxDrawdown": 24.6}
+      }
+    },
+    {
+      "id": "higher-costs",
+      "call": {
+        "name": "backtest",
+        "arguments": {
+          "strategy": {
+            "schemaVersion": 4,
+            "fundamentalFilters": [
+              {"metric": "market_cap", "operator": "gte", "value": 2000000000},
+              {"metric": "inventory_turnover", "operator": "gte", "value": 6},
+              {"metric": "gross_profit_margin", "operator": "gte", "value": 40}
+            ],
+            "ranking": {"momentumWeight": 100, "fundamentalWeight": 0, "momentumLookback": 6, "topN": 10},
+            "positionSizing": {"entrySize": 10, "maxSize": 20, "minSize": 2, "maxPositions": 10, "fullyInvested": true},
+            "riskManagement": {
+              "stopLoss": {
+                "hardStop": {"enabled": false, "mode": "fixed", "fixedPercent": 0, "atrPeriod": 14, "atrMultiplier": 2.5},
+                "trailing": {"enabled": false, "trailPercent": 0, "activationMode": "profit", "activationPercent": 10, "activationDays": 30},
+                "takeProfitWithTrailing": "enabled"
+              },
+              "takeProfit": {"type": "percent", "value": 0, "enabled": false},
+              "maxDrawdown": 35,
+              "exitFailedImmediately": true
+            },
+            "rebalancing": {"weighting": "equal", "reconstitutionFrequency": "quarterly", "rebalanceFrequency": "quarterly", "driftThreshold": 5, "filterEvaluationMode": "continuous", "exitFailedImmediately": true},
+            "tradingCosts": {"commission": 0.002, "slippage": 0.001}
+          },
+          "startDate": "2022-01-03",
+          "endDate": "2025-12-31",
+          "initialCapital": 10000,
+          "fields": "full",
+          "includeVideoEvidence": true
+        }
+      },
+      "syntheticResponse": {
+        "synthetic": true,
+        "metrics": {"totalReturn": 21.2, "maxDrawdown": 23.1, "trades": 96},
+        "benchmark": {"name": "S&P 500 (synthetic values)", "totalReturn": 30.1, "maxDrawdown": 24.6}
+      }
+    }
+  ]
+}

@@ -33,6 +33,8 @@ Say it in plain English and see what $10,000 would have become, next to the S&P 
 
 Copy one of these, or bring your own idea.
 
+For a structured observation-to-backtest workflow with the local research adapter, see [Vibe trading with Stax](docs/vibe-trading.md). Hosted clients should discover their available tool schemas before using any example payload.
+
 ```text
 Does buying what's already going up work?
 ```
@@ -138,6 +140,13 @@ cd stax-skill && npm ci --ignore-scripts
   }
 }
 ```
+
+Set only the key, without `Bearer`, and restart your client after changing it.
+
+- Dates are calendar days written `YYYY-MM-DD`, with no time. `startDate` can't be after `endDate`.
+- A `between` filter needs both `value` and `value2`.
+- Mistakes like these are explained before anything is sent to Stax. A request stops after 55 seconds.
+- `backtest` is a simulation on past prices. It doesn't place orders or start paper trading.
 </details>
 
 <details>
