@@ -9,7 +9,7 @@ In **Claude on the web**, [download the five skills](https://github.com/Stax-app
 In **Claude Code**, run the following command, then use `/mcp` to sign in with a Stax account.
 
 ```text
-/plugin install stax-labs --marketplace Stax-app/stax-skill
+/plugin install stax-research --marketplace Stax-app/stax-skill
 ```
 
 The Claude Code plugin connects to the hosted Stax Labs server over HTTPS. It requires no local API key. If you already use the Stax Labs connector, you can add just the skills to that setup.

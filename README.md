@@ -107,7 +107,7 @@ https://mcp.staxlabs.org/research
 For the five skills and the hosted tools together, run this in Claude Code.
 
 ```text
-/plugin install stax-labs --marketplace Stax-app/stax-skill
+/plugin install stax-research --marketplace Stax-app/stax-skill
 ```
 
 Then use `/mcp` to sign in. If you already configured the server manually, keep a single connection and add only the [skills](plugins/stax-labs/skills) to your personal skills directory.

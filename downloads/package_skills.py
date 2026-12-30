@@ -10,6 +10,7 @@ manifest = ".claude-plugin/plugin.json"
 metadata = json.loads((plugin / manifest).read_text(encoding="utf-8"))
 metadata.update(
     name="stax-labs-skills",
+    displayName="Stax Labs Skills",
     description="Five research workflows for your existing Stax Labs connector. Screen US stocks, cite filings and compare historical returns with the S&P 500.",
 )
 skills = sorted(plugin.glob("skills/*/SKILL.md"))

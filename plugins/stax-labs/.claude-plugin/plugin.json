@@ -1,6 +1,7 @@
 {
-  "name": "stax-labs",
-  "version": "1.1.0",
+  "name": "stax-research",
+  "displayName": "Stax Labs",
+  "version": "1.1.1",
   "description": "Find dated company sources, screen US stocks and compare historical investment rules with the S&P 500.",
   "author": { "name": "Stax Labs", "url": "https://staxlabs.org" },
   "privacyPolicyUrl": "https://staxlabs.org/privacy",

@@ -4,7 +4,7 @@
   "owner": { "name": "Stax Labs" },
   "plugins": [
     {
-      "name": "stax-labs",
+      "name": "stax-research",
       "source": "./plugins/stax-labs",
       "description": "Research US companies, screen stocks and test investment rules against the S&P 500."
     }
