@@ -1,0 +1,11 @@
+{
+  "name": "stax-labs",
+  "version": "1.1.0",
+  "description": "Find dated company sources, screen US stocks and compare historical investment rules with the S&P 500.",
+  "author": { "name": "Stax Labs", "url": "https://staxlabs.org" },
+  "privacyPolicyUrl": "https://staxlabs.org/privacy",
+  "homepage": "https://staxlabs.org",
+  "repository": "https://github.com/Stax-app/stax-skill",
+  "license": "MIT",
+  "keywords": ["stocks", "research", "backtesting", "finance"]
+}

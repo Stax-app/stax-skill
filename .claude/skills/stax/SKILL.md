@@ -1,12 +1,7 @@
 ---
 name: stax
 version: 1.0.0
-description: |
-  Stax Labs — build, backtest, deploy, and manage investment strategies.
-  Two modes: CLI (short commands) or API (curl/JSON). Use CLI when installed,
-  fall back to API otherwise. Use when the user asks to "build a strategy",
-  "backtest", "screen stocks", "test a value strategy", or anything related
-  to quantitative investing.
+description: Use the legacy Stax API or CLI only when explicitly requested. It can change account data. For read-only research, screening or historical tests, use the Stax Labs connector when available.
 allowed-tools:
   - Bash
   - Read
@@ -14,7 +9,9 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Stax Labs
+# Stax Labs legacy CLI and API
+
+Confirm the intended account and obtain explicit approval before each action that changes account data. Never ask for an API key in chat.
 
 Build, backtest, deploy, and manage investment strategies — via CLI or API.
 

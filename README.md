@@ -7,7 +7,7 @@
 
 # Stax Labs MCP
 
-**Test any stock idea from inside Claude, ChatGPT, Cursor or VS Code.**<br>
+**Research US companies and test stock ideas in Claude, ChatGPT, Cursor or VS Code.**<br>
 Say it in plain English and see what $10,000 would have become, next to the S&P 500.
 
 [![Add to Claude](https://img.shields.io/badge/Add_to_Claude-1F63E0?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Stax%20Labs&connectorUrl=https%3A%2F%2Fmcp.staxlabs.org%2Fresearch)
@@ -79,6 +79,8 @@ Each test looked at the 50 largest companies that fit and reviewed its list ever
 
 ## Connect
 
+The [Stax Labs plugin for Claude](plugins/stax-labs/README.md) includes five skills for getting started, researching companies, screening stocks, backtesting rules and testing a thesis. It uses the same read-only connection as the hosted server below. You need a Stax account.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/connect-night.svg">
   <img src="docs/readme/connect-day.svg" width="100%" alt="Connect in three steps: add the address, sign in to Stax, ask your question.">
@@ -92,17 +94,23 @@ https://mcp.staxlabs.org/research
 <details>
 <summary><b>Claude</b></summary>
 
-Use **Add to Claude** at the top. Or open **Settings › Connectors › Add custom connector**, paste the address and sign in.
+1. If Stax Labs is already connected, keep that connection. Otherwise, use **Add to Claude** above and sign in to Stax. You can also choose **Plugins → Add → Add custom connector** and enter the address above.
+2. [Download the five skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip). Keep the ZIP intact.
+3. Open [Upload a plugin](https://claude.ai/plugins/new/upload) in Claude, select the ZIP and choose **Upload**. The skills use your existing Stax Labs connection.
+4. Start a new chat and ask “Use Stax Labs to find Chipotle’s filing about opening costs. Link the original report.”
+
 </details>
 
 <details>
 <summary><b>Claude Code</b></summary>
 
-```sh
-claude mcp add --transport http stax-labs https://mcp.staxlabs.org/research
+For the five skills and the hosted tools together, run this in Claude Code.
+
+```text
+/plugin install stax-labs --marketplace Stax-app/stax-skill
 ```
 
-Then run `/mcp` to sign in.
+Then use `/mcp` to sign in. If you already configured the server manually, keep a single connection and add only the [skills](plugins/stax-labs/skills) to your personal skills directory.
 </details>
 
 <details>
@@ -141,7 +149,7 @@ cd stax-skill && npm ci --ignore-scripts
 </details>
 
 <details>
-<summary><b>Agent skill and command line</b></summary>
+<summary><b>Legacy API skill and command line (can change account data)</b></summary>
 
 These use the wider Stax API and can change your account, so approve each action.
 
@@ -166,13 +174,15 @@ A test that knows tomorrow's news always looks great. Stax chooses companies fro
 |---|---|
 | `test_rules` | Runs your idea through past prices and compares it with the S&P 500 |
 | `screen_companies` | Finds companies that fit your idea, using 70 measures from sales growth to debt |
+| `search` | Finds dated notes on data center power and restaurant expansion |
+| `fetch` | Reads a matching note and links to its original publication |
 
 ## FAQ
 
 <details>
 <summary><b>Can it trade my money?</b></summary>
 
-No. Both tools only read. They can't place orders or change your account.
+The hosted tools are read-only. They cannot place orders or see holdings, balances or saved strategies. The separate legacy CLI has broader permissions.
 </details>
 
 <details>
@@ -190,7 +200,7 @@ Company filings and daily prices. Each result lists anything that was missing. H
 <details>
 <summary><b>What does Stax see?</b></summary>
 
-The rules and dates your assistant sends to the tool. Your assistant gets the result back.
+The search terms, record IDs, tickers, rules and dates your assistant sends to the tool. Your assistant gets the result back.
 </details>
 
 <div align="center">

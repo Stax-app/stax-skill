@@ -1,0 +1,12 @@
+{
+  "name": "stax-labs",
+  "description": "Read-only stock research and historical simulations from Stax Labs.",
+  "owner": { "name": "Stax Labs" },
+  "plugins": [
+    {
+      "name": "stax-labs",
+      "source": "./plugins/stax-labs",
+      "description": "Research US companies, screen stocks and test investment rules against the S&P 500."
+    }
+  ]
+}
