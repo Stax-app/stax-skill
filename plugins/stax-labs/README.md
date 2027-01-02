@@ -1,10 +1,12 @@
 # Stax Labs for Claude
 
+Sign in with the same Stax account as the app. With paper access you can review holdings, rules, performance and trades. Compare changes over one or three years. In supported chats, use the Stax card to approve a paper copy, pause or resume. A copy uses one paper slot and leaves the original unchanged. The connector cannot trade real money or access a live brokerage account.
+
 Find a company filing, screen US stocks on a past date or compare an investment idea with the S&P 500. Stax shows which information was available at the time and how much of the market the test covered.
 
 ## Connect
 
-In **Claude on the web**, [download the five skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip) and [upload the ZIP](https://claude.ai/plugins/new/upload) alongside your existing Stax Labs connection. If you need the connector, follow the [setup guide](https://github.com/Stax-app/stax-skill#connect).
+In **Claude on the web**, [download the six skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip) and [upload the ZIP](https://claude.ai/plugins/new/upload) alongside your existing Stax Labs connection. If you need the connector, follow the [setup guide](https://github.com/Stax-app/stax-skill#connect).
 
 In **Claude Code**, run the following command, then use `/mcp` to sign in with a Stax account.
 
@@ -20,6 +22,7 @@ Choose **Screen stocks** for financial screens and company records. Choose **Run
 
 | Skill | Example |
 |---|---|
+| [Paper strategies](skills/paper-strategies/SKILL.md) | Which paper strategies hold the same stocks? |
 | [Get started](skills/get-started/SKILL.md) | What can I do with Stax Labs? |
 | [Research a company](skills/research-company/SKILL.md) | Why did Chipotle say new restaurants cost more to operate at first? Show the filing. |
 | [Screen stocks](skills/screen-stocks/SKILL.md) | Which US technology companies had a return on equity above 15% on January 2, 2024? Show the five largest. |
@@ -32,4 +35,4 @@ The source collection covers selected records about data center power and restau
 
 Screens can match more companies than a single backtest covers. Each simulation prices up to 50 candidates and can hold up to 30 stocks at a time. Check the dates, assumptions and exclusions alongside the result. Historical returns are hypothetical and do not predict future performance.
 
-The plugin can read public research and run simulations. It cannot place orders or see your private holdings, balance or saved strategies. Send only the companies, dates and rules needed for your question. See [privacy](https://staxlabs.org/privacy) and [support](https://staxlabs.org/support).
+Your chat may retain returned strategy data. Send only the companies, dates and rules needed for your question. See [privacy](https://staxlabs.org/privacy) and [support](https://staxlabs.org/support).

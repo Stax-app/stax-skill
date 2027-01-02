@@ -79,7 +79,7 @@ Each test looked at the 50 largest companies that fit and reviewed its list ever
 
 ## Connect
 
-The [Stax Labs plugin for Claude](plugins/stax-labs/README.md) includes five skills for getting started, researching companies, screening stocks, backtesting rules and testing a thesis. It uses the same read-only connection as the hosted server below. You need a Stax account.
+The [Stax Labs plugin for Claude](plugins/stax-labs/README.md) includes six skills for reviewing paper strategies, getting started, researching companies, screening stocks, backtesting rules and testing a thesis. It uses the same connection as the hosted server below. You need a Stax account.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/connect-night.svg">
@@ -95,7 +95,7 @@ https://mcp.staxlabs.org/research
 <summary><b>Claude</b></summary>
 
 1. If Stax Labs is already connected, keep that connection. Otherwise, use **Add to Claude** above and sign in to Stax. You can also choose **Plugins → Add → Add custom connector** and enter the address above.
-2. [Download the five skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip). Keep the ZIP intact.
+2. [Download the six skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip). Keep the ZIP intact.
 3. Open [Upload a plugin](https://claude.ai/plugins/new/upload) in Claude, select the ZIP and choose **Upload**. The skills use your existing Stax Labs connection.
 4. Start a new chat and ask “Use Stax Labs to find Chipotle’s filing about opening costs. Link the original report.”
 
@@ -104,7 +104,7 @@ https://mcp.staxlabs.org/research
 <details>
 <summary><b>Claude Code</b></summary>
 
-For the five skills and the hosted tools together, run this in Claude Code.
+For the six skills and the hosted tools together, run this in Claude Code.
 
 ```text
 /plugin install stax-research --marketplace Stax-app/stax-skill
@@ -172,6 +172,11 @@ A test that knows tomorrow's news always looks great. Stax chooses companies fro
 
 | Tool | What it does |
 |---|---|
+| `list_paper_strategies`, `get_paper_strategy` | Show current and paused strategies, rules and holdings |
+| `get_paper_activity`, `explain_paper_performance`, `review_paper_portfolio` | Review trades, performance and overlap |
+| `get_company_details`, `get_analyst_outlook` | Look up company information and analyst estimates |
+| `compare_paper_change`, `review_paper_status_change` | Preview a rule change, pause or resume |
+| `confirm_paper_review` | Handles your decision on the Stax card. Only the card can send it. |
 | `test_rules` | Runs your idea through past prices and compares it with the S&P 500 |
 | `screen_companies` | Finds companies that fit your idea, using 70 measures from sales growth to debt |
 | `search` | Finds dated notes on data center power and restaurant expansion |
@@ -182,7 +187,7 @@ A test that knows tomorrow's news always looks great. Stax chooses companies fro
 <details>
 <summary><b>Can it trade my money?</b></summary>
 
-The hosted tools are read-only. They cannot place orders or see holdings, balances or saved strategies. The separate legacy CLI has broader permissions.
+Sign in with the same Stax account as the app. With paper access you can review holdings, rules, performance and trades. Compare changes over one or three years. In supported chats, use the Stax card to approve a paper copy, pause or resume. A copy uses one paper slot and leaves the original unchanged. The connector cannot trade real money or access a live brokerage account. The separate legacy CLI has broader permissions.
 </details>
 
 <details>

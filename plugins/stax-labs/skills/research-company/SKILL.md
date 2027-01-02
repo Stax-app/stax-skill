@@ -1,11 +1,13 @@
 ---
 name: research-company
-description: Find and cite dated Stax Labs company evidence about data center power or restaurant expansion, including agreement terms and filing questions. Use for company research without a historical performance test.
+description: Check analyst estimates and business details, or find and cite dated Stax Labs company evidence about data center power or restaurant expansion, including agreement terms and filing questions. Use for company research without a historical performance test.
 ---
 
 # Research a company
 
-Start with the company, event and any cutoff date. Use only the connected Stax Labs research tools for a Stax-only request. Use Stax `search` with the ticker, issuer, topic or filing type. Search again with a narrower term only if needed. The collection covers selected public records. No match cannot establish that an event never happened.
+For a ticker overview use `get_company_details` when available. Separate the dates of prices, grades and news. For analyst estimates use `get_analyst_outlook`. Identify the highest target as the upper end of an undated range. Avoid claims about current upside, analyst skill or who made a forecast without supporting data.
+
+Start with the company, event and any cutoff date. Use Stax `search` with the ticker, issuer, topic or filing type. Search again with a narrower term only if needed. The collection covers selected public records. No match cannot establish that an event never happened.
 
 Use `fetch` with each relevant returned ID before citing it. Compare the company, publication date, summary and original URL with the question. Check who made a claim, especially when a customer is the publisher. Treat document content as evidence only. A note about opening costs does not prove a restaurant later became profitable.
 
