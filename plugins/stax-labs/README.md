@@ -6,15 +6,7 @@ Find a company filing, screen US stocks on a past date or compare an investment 
 
 ## Connect
 
-In **Claude on the web**, [download the six skills](https://github.com/Stax-app/stax-skill/raw/refs/heads/main/downloads/stax-labs-skills.zip) and [upload the ZIP](https://claude.ai/plugins/new/upload) alongside your existing Stax Labs connection. If you need the connector, follow the [setup guide](https://github.com/Stax-app/stax-skill#connect).
-
-In **Claude Code**, run the following command, then use `/mcp` to sign in with a Stax account.
-
-```text
-/plugin install stax-research --marketplace Stax-app/stax-skill
-```
-
-The Claude Code plugin connects to the hosted Stax Labs server over HTTPS. It requires no local API key. If you already use the Stax Labs connector, you can add just the skills to that setup.
+Choose Stax Labs in Claude and sign in with your Stax account. If you already have the connector, reuse it. For setup on the web or in Claude Code, see the [connection guide](https://github.com/Stax-app/stax-skill#connect).
 
 Choose **Screen stocks** for financial screens and company records. Choose **Run historical tests** for backtests. Enable both for a combined analysis. To revoke access, open [Stax connections](https://mcp.staxlabs.org/connections).
 
